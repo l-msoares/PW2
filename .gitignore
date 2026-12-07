@@ -1,0 +1,11 @@
+target/
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.env
+*.log
+.DS_Store
+Thumbs.db
+Claude outputs/

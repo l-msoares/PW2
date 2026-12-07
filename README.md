@@ -168,3 +168,11 @@ Métricas próprias do catalog-service: `produtos_consultas_total` e `produtos_b
   - `account-service/privateKey.pem`: assina os tokens
   - `src/main/resources/publicKey.pem` (nos três serviços): valida os tokens
 
+## Testes com Postman
+
+1. Suba os três serviços.
+2. Importe o arquivo `PW2-Vinis.postman_collection.json`.
+3. Execute as requisições na ordem numérica.
+4. Após cada login, copie o token e substitua `COLE_AQUI_O_TOKEN_ADMIN` ou `COLE_AQUI_O_TOKEN_CLIENTE` nas requisições que usam o token.
+
+O token expira em 5 minutos. Se receber 401, faça o login novamente.

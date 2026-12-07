@@ -1,0 +1,834 @@
+{
+  "info": {
+    "name": "PW2 Vinis",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Suba os três serviços com o banco vazio e execute na ordem dos números. Cole os tokens na aba Authorization das requisições que pedem."
+  },
+  "item": [
+    {
+      "name": "1 - Autenticacao e usuarios",
+      "item": [
+        {
+          "name": "01 Login admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:9081/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9081",
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Esperado: 200 e o token em texto. Copie para usar onde estiver COLE_AQUI_O_TOKEN_ADMIN.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "admin@vinil.com",
+                  "type": "text"
+                },
+                {
+                  "key": "senha",
+                  "value": "admin123",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02 Cadastrar cliente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:9081/usuarios",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9081",
+              "path": [
+                "usuarios"
+              ]
+            },
+            "description": "Esperado: 201 com role CLIENTE e sem a senha. Repetir gera 409.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Maria Cliente\",\n  \"email\": \"maria@vinil.com\",\n  \"senha\": \"maria123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03 Login cliente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:9081/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9081",
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Esperado: 200 e o token em texto. Copie para usar onde estiver COLE_AQUI_O_TOKEN_CLIENTE.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "maria@vinil.com",
+                  "type": "text"
+                },
+                {
+                  "key": "senha",
+                  "value": "maria123",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04 Listar usuarios (admin)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9081/usuarios",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9081",
+              "path": [
+                "usuarios"
+              ]
+            },
+            "description": "Esperado: 200. Com token de cliente: 403. Sem token: 401.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "COLE_AQUI_O_TOKEN_ADMIN",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2 - Catalogo",
+      "item": [
+        {
+          "name": "05 Cadastrar produto 1 (admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:9080/produtos",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9080",
+              "path": [
+                "produtos"
+              ]
+            },
+            "description": "Esperado: 201 com id 1.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "COLE_AQUI_O_TOKEN_ADMIN",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Abbey Road\",\n  \"artista\": \"The Beatles\",\n  \"ano\": 1969,\n  \"preco\": 150.0,\n  \"quantidadeEstoque\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06 Cadastrar produto 2 (admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:9080/produtos",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9080",
+              "path": [
+                "produtos"
+              ]
+            },
+            "description": "Esperado: 201 com id 2. Este produto sera removido no final.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "COLE_AQUI_O_TOKEN_ADMIN",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Acabou Chorare\",\n  \"artista\": \"Novos Baianos\",\n  \"ano\": 1972,\n  \"preco\": 180.0,\n  \"quantidadeEstoque\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "07 Listar produtos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9080/produtos",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9080",
+              "path": [
+                "produtos"
+              ]
+            },
+            "description": "Esperado: 200 com os dois produtos. Soma 1 no contador produtos.consultas.total.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "08 Buscar produto por id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9080/produtos/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9080",
+              "path": [
+                "produtos",
+                "1"
+              ]
+            },
+            "description": "Esperado: 200. Id que nao existe: 404.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "09 Buscar produtos por nome",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9080/produtos/busca?nome=abbey",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9080",
+              "path": [
+                "produtos",
+                "busca"
+              ],
+              "query": [
+                {
+                  "key": "nome",
+                  "value": "abbey"
+                }
+              ]
+            },
+            "description": "Esperado: 200 com Abbey Road. Soma 1 no contador produtos.buscas.execucoes.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "10 Editar produto (admin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:9080/produtos/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9080",
+              "path": [
+                "produtos",
+                "1"
+              ]
+            },
+            "description": "Esperado: 200 com preco 160. O estoque nao muda por este endpoint.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "COLE_AQUI_O_TOKEN_ADMIN",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Abbey Road\",\n  \"artista\": \"The Beatles\",\n  \"ano\": 1969,\n  \"preco\": 160.0,\n  \"quantidadeEstoque\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "11 Ajustar estoque (admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:9080/produtos/1/estoque",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9080",
+              "path": [
+                "produtos",
+                "1",
+                "estoque"
+              ]
+            },
+            "description": "Esperado: 200 com quantidadeEstoque 15. Valor que deixa o estoque negativo: 409.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "COLE_AQUI_O_TOKEN_ADMIN",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantidade\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3 - Pedidos",
+      "item": [
+        {
+          "name": "12 Criar pedido (cliente)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:9081/pedidos",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9081",
+              "path": [
+                "pedidos"
+              ]
+            },
+            "description": "Esperado: 201 com status PAGO. Consulte o produto 1 depois: o estoque cai de 15 para 13.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "COLE_AQUI_O_TOKEN_CLIENTE",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metodo\": \"PIX\",\n  \"itens\": [\n    {\n      \"produtoId\": 1,\n      \"quantidade\": 2\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "13 Listar pedidos (cliente)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9081/pedidos",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9081",
+              "path": [
+                "pedidos"
+              ]
+            },
+            "description": "Esperado: 200 apenas com os pedidos do cliente logado. Com token de admin: todos.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "COLE_AQUI_O_TOKEN_CLIENTE",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "14 Buscar pedido por id (cliente)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9081/pedidos/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9081",
+              "path": [
+                "pedidos",
+                "1"
+              ]
+            },
+            "description": "Esperado: 200. Pedido de outro usuario ou inexistente: 404.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "COLE_AQUI_O_TOKEN_CLIENTE",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4 - Pagamentos",
+      "item": [
+        {
+          "name": "15 Consultar pagamento por id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9082/pagamentos/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9082",
+              "path": [
+                "pagamentos",
+                "1"
+              ]
+            },
+            "description": "Esperado: 200 com o pagamento do pedido 1, status APROVADO.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "16 Consultar pagamento por pedido",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9082/pagamentos/pedidos/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9082",
+              "path": [
+                "pagamentos",
+                "pedidos",
+                "1"
+              ]
+            },
+            "description": "Esperado: 200 com o pagamento do pedido 1.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "17 Processar pagamento direto (cliente)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:9082/pagamentos",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9082",
+              "path": [
+                "pagamentos"
+              ]
+            },
+            "description": "Esperado: 201 APROVADO. Com valor acima de 5000: RECUSADO.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "COLE_AQUI_O_TOKEN_CLIENTE",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "pedidoId",
+                  "value": "99",
+                  "type": "text"
+                },
+                {
+                  "key": "valor",
+                  "value": "150.00",
+                  "type": "text"
+                },
+                {
+                  "key": "metodo",
+                  "value": "PIX",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "5 - Exclusao",
+      "item": [
+        {
+          "name": "18 Remover produto 2 (admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9080/produtos/2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9080",
+              "path": [
+                "produtos",
+                "2"
+              ]
+            },
+            "description": "Esperado: 204. Repetir: 404.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "COLE_AQUI_O_TOKEN_ADMIN",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "6 - Saude e metricas",
+      "item": [
+        {
+          "name": "Health catalog",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9080/q/health",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9080",
+              "path": [
+                "q",
+                "health"
+              ]
+            },
+            "description": "Esperado: 200 com status UP.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Health account",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9081/q/health",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9081",
+              "path": [
+                "q",
+                "health"
+              ]
+            },
+            "description": "Esperado: 200 com status UP.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Health payment",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9082/q/health",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9082",
+              "path": [
+                "q",
+                "health"
+              ]
+            },
+            "description": "Esperado: 200 com status UP.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Metrics catalog",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9080/q/metrics",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9080",
+              "path": [
+                "q",
+                "metrics"
+              ]
+            },
+            "description": "Esperado: 200 com as metricas em texto.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Metrics account",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9081/q/metrics",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9081",
+              "path": [
+                "q",
+                "metrics"
+              ]
+            },
+            "description": "Esperado: 200 com as metricas em texto.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Metrics payment",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9082/q/metrics",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9082",
+              "path": [
+                "q",
+                "metrics"
+              ]
+            },
+            "description": "Esperado: 200 com as metricas em texto.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
